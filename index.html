@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Student name and ID included in title as required -->
+  <title>Diego Alves | Student ID: [YOUR-ID] | Random Colour Generator</title>
+
+  <!-- Font Awesome for button icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* Centre everything on the page vertically and horizontally */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #f0f0f0;
+    }
+
+    h1 {
+      margin-bottom: 2rem;
+      font-size: 1.8rem;
+      color: #333;
+    }
+
+    /* Colour rectangle */
+    section {
+      width: 320px;
+      height: 180px;
+      background-color: #3a86ff;
+      border-radius: 16px;
+
+      /* Border with same colour — updated via JavaScript */
+      border: 3px solid #3a86ff;
+
+      /* Glow / shadow effect using the same colour */
+      box-shadow: 0 0 30px 8px #3a86ff;
+
+      /* Centre the hex code inside */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      /* Smooth colour transition */
+      transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    /* Hex code displayed inside the rectangle */
+    #hex-output {
+      font-family: 'Courier New', monospace;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 0.1em;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    }
+
+    /* Generate button */
+    #btn-generate {
+      margin-top: 2.5rem;
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      font-weight: bold;
+      background-color: #333;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    #btn-generate:hover {
+      background-color: #555;
+    }
+
+    #btn-generate:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+
+<h1>Random Colour Generator</h1>
+
+<!-- Section rectangle — background colour changes on each click -->
+<section id="colour-section">
+  <!-- Hex code displayed inside the rectangle -->
+  <p id="hex-output">#3A86FF</p>
+</section>
+
+<!-- Button with Font Awesome icon -->
+<button id="btn-generate">
+  <i class="fa-solid fa-rotate"></i>
+  Generate Colour
+</button>
+
+<script>
+  // Helper function provided by the course
+  // Generate a random integer from 0 up to (but not including) max
+  function getRandomNumber(max) {
+    return Math.floor(Math.random() * max);
+  }
+
+  // Store all 16 valid hex characters in an array
+  const hexChars = ['0','1','2','3','4','5','6','7','8','9','A','B','C','D','E','F'];
+
+  // Get references to the DOM elements
+  const colourSection = document.getElementById('colour-section');
+  const hexOutput     = document.getElementById('hex-output');
+  const btnGenerate   = document.getElementById('btn-generate');
+
+  // Attach click event listener to the button using an arrow function
+  btnGenerate.addEventListener('click', () => {
+
+    // Build a 6-character hex string using a for loop
+    let hexString = '#';
+    for (let i = 0; i < 6; i++) {
+      // Pick a random index (0-15) to select a character from hexChars
+      hexString += hexChars[getRandomNumber(hexChars.length)];
+    }
+
+    // Apply the generated colour to the section background
+    colourSection.style.backgroundColor = hexString;
+
+    // Update the border colour to match
+    colourSection.style.borderColor = hexString;
+
+    // Update the box shadow (glow) to match the new colour
+    colourSection.style.boxShadow = `0 0 30px 8px ${hexString}`;
+
+    // Display the hex code inside the rectangle
+    hexOutput.textContent = hexString;
+  });
+</script>
+
+</body>
+</html>
